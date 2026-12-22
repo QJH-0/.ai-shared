@@ -7,6 +7,7 @@ $tools = @(
     @{ Name = "workbuddy"; Path = "C:\Users\20448\.workbuddy" }
     @{ Name = "workbuddy-ai"; Path = "C:\Users\20448\.workbuddy-ai" }
     @{ Name = "agents";    Path = "C:\Users\20448\.agents" }
+    @{ Name = "codebuddy"; Path = "C:\Users\20448\.codebuddy" }
 )
 
 Write-Host "=== Junction Verification ===" -ForegroundColor Cyan

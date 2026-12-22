@@ -1,0 +1,23 @@
+{
+  "name": "Microsoft 365",
+  "installedAt": 1793016951200,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2098047554380406784",
+  "pay_mode": 0,
+  "examples_zh": [
+    "帮我总结一下本周 Outlook 收件箱里的未读邮件",
+    "去 OneDrive 上找上季度的报告，然后发邮件给团队",
+    "把这份会议纪要整理成 Word 文档，存到 OneDrive"
+  ],
+  "examples_en": [
+    "Summarize this week's unread emails in my Outlook inbox",
+    "Find last quarter's report on OneDrive and email it to the team",
+    "Turn these meeting notes into a Word doc and save it to OneDrive"
+  ],
+  "description_zh": "WorkBuddy 专用的 Microsoft365Skill，一次登录，全部打通：Outlook 邮件收发/摘要、日历事件与忙闲查询、OneDrive 文件上传下载分享、Excel 原生读写、Word/PowerPoint 生成与编辑、Teams 团队频道查看与发消息。采用委托式公共客户端登录（无需密钥），会话在本地安全缓存并可跨能力复用。适合\"查邮件\"\"看日程\"\"传文件\"\"改表格\"\"生成周报/演示文稿\"\"发 Teams 消息\"等日常办公自动化场景。个人版与企业版账号均可登录，具体能力范围以账号类型和管理员授权为准。",
+  "description_en": "The unified Microsoft 365 skill for WorkBuddy and CodeBuddy. One login covers everything: Outlook mail (list, read, send, summarize), calendar (events, free/busy), OneDrive files (upload, download, share, search), native Excel read/write via Graph, Word/PowerPoint generation and editing, and Microsoft Teams (list joined teams, browse channels, read and post messages). Uses delegated, public-client sign-in (no secrets) with MSAL + PKCE; the session is cached locally and shared across every capability, so you authenticate once and reuse it everywhere. Works with both personal Microsoft accounts and work/school (Entra ID) accounts, though some capabilities such as Teams require a work/school account with an active license. Ideal for day-to-day office automation: triaging inbox, checking schedules, moving files, editing spreadsheets, generating reports or decks, and posting Teams updates.",
+  "iconSource": "https://openplatform-cdn.codebuddy.ai/public/9af8acbd-35c1-4088-95bd-b0f73230c675/avatar/skill/au_73b3f614-944.png",
+  "iconLocalPath": "C:\\Users\\20448\\.workbuddy-ai\\skills\\m365-buddy\\_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.ai/public/9af8acbd-35c1-4088-95bd-b0f73230c675/avatar/skill/au_73b3f614-944.png"
+}

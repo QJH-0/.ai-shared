@@ -7,7 +7,7 @@
 
 ## 一、共享目标目录
 
-以下 8 个 AI 工具配置目录共享 `.ai-shared` 的内容：
+以下 9 个 AI 工具配置目录共享 `.ai-shared` 的内容（`.cursor` 当前未安装，其行保留备用）：
 
 | 目录路径 | 对应工具 |
 | --- | --- |
@@ -19,6 +19,7 @@
 | `C:\Users\20448\.workbuddy` | WorkBuddy |
 | `C:\Users\20448\.workbuddy-ai` | WorkBuddy AI（第二个实例） |
 | `C:\Users\20448\.agents` | 通用 Agent 目录 |
+| `C:\Users\20448\.codebuddy` | CodeBuddy（2026-11-28 纳入） |
 
 > `.catpawai`（CatPaw AI）已由用户删除，并明确**不再保留**；其硬链接与联接一并移除。若日后重新纳入 CatPaw，按 §八「新增 AI 工具目录」重建。
 
@@ -42,6 +43,7 @@
 | `C:\Users\20448\.workbuddy\AGENTS.md` | HardLink |
 | `C:\Users\20448\.workbuddy-ai\AGENTS.md` | HardLink |
 | `C:\Users\20448\.agents\AGENTS.md` | HardLink |
+| `C:\Users\20448\.codebuddy\AGENTS.md` | HardLink |
 
 ### 2. AI_READ_FIRST.md
 
@@ -57,10 +59,11 @@
 | `C:\Users\20448\.workbuddy\AI_READ_FIRST.md` | HardLink |
 | `C:\Users\20448\.workbuddy-ai\AI_READ_FIRST.md` | HardLink |
 | `C:\Users\20448\.agents\AI_READ_FIRST.md` | HardLink |
+| `C:\Users\20448\.codebuddy\AI_READ_FIRST.md` | HardLink |
 
 ### 3. mcp.json
 
-源文件：`C:\Users\20448\.ai-shared\mcp.json`（2026-09-26 新增；**当前内容为空 `{}`**——context7 已于 2026-10-05 按用户裁决移除）
+源文件：`C:\Users\20448\.ai-shared\mcp.json`（2026-09-26 新增。2026-11-28 从 CodeBuddy 侧合并入 `Context7`、`GitHub`、`drawio` 三个 server，`Context7` 保持 `disabled: true`。**凭据不入库**：GitHub PAT 已从 `env` 段剥离，改由用户环境变量 `GITHUB_PERSONAL_ACCESS_TOKEN` 提供）
 
 | 硬链接路径 | 链接类型 |
 | --- | --- |
@@ -70,6 +73,7 @@
 | `C:\Users\20448\.workbuddy\mcp.json` | HardLink |
 | `C:\Users\20448\.workbuddy-ai\mcp.json` | HardLink |
 | `C:\Users\20448\.agents\mcp.json` | HardLink |
+| `C:\Users\20448\.codebuddy\mcp.json` | HardLink |
 
 **为什么 command 写 `cmd /c npx` 而不是 `npx`**：Windows 下 Node 的 `spawn('npx')` 不带 shell
 会直接 ENOENT（实测 `npx.cmd` 不是可执行体，报错 `spawn npx ENOENT`），MCP 客户端起不来服务。
@@ -114,6 +118,7 @@ python skills/ai-config-sharing/scripts/sync-mcp-config.py           # 写回
 | `C:\Users\20448\.workbuddy\skills` | Junction → `.ai-shared\skills` |
 | `C:\Users\20448\.workbuddy-ai\skills` | Junction → `.ai-shared\skills` |
 | `C:\Users\20448\.agents\skills` | Junction → `.ai-shared\skills` |
+| `C:\Users\20448\.codebuddy\skills` | Junction → `.ai-shared\skills` |
 
 ### 2. agents\
 
@@ -128,6 +133,7 @@ python skills/ai-config-sharing/scripts/sync-mcp-config.py           # 写回
 | `C:\Users\20448\.workbuddy\agents` | Junction → `.ai-shared\agents` |
 | `C:\Users\20448\.workbuddy-ai\agents` | Junction → `.ai-shared\agents` |
 | `C:\Users\20448\.agents\agents` | Junction → `.ai-shared\agents` |
+| `C:\Users\20448\.codebuddy\agents` | Junction → `.ai-shared\agents` |
 
 ---
 
@@ -142,6 +148,7 @@ skill 花名册的**唯一维护源为 `skills\README.md`**（含名称、说明
 - **对账已收口（2026-10-12）**：花名册 28 行与实测 28 个目录逐行一致（新增 `archify`，补登 `find-skills`、`grilling`）。删除 skill 后必须同批删花名册行，否则会再次出现「表比磁盘多」的静默腐烂
 - **2026-10-16 科研类迁出**：6 个「学术科研」类 skill 已移出 `skills\`——`ai-fast-learning-loop`、`arxiv-paper-downloader`、`awesome-ai-research-writing`、`humanizer-zh`、`nature-skills` 迁入独立科研库 `C:\Users\20448\research-skills\`（不在 Junction 分发范围，工具不再自动发现），`claude-deep-research-skill` 因去重删除（`.trash/research-dedup-2026-10-16/`）。顶层目录 **28 → 22**；保留独立 `.git` 的克隆 **7 → 4**（`fireworks-tech-graph`、`repo-wiki`、`superpowers`、`web-access`），主仓库跟踪 **21 → 18**。花名册已同步为 **22** 行，详见 `skills\README.md`「对账记录（2026-10-16）」
 - **2026-10-17 新增 `anatomy`**：从 GitHub 克隆 `wheresryan22/anatomy`（MIT，约 13.7k★，保留独立 `.git` 未展平，已在 `.gitignore` 加 `skills/anatomy/` 排除项）。顶层目录 **22 → 23**；保留独立 `.git` 的克隆 **4 → 5**（新增 `anatomy`），主仓库跟踪 **18** 不变。花名册已同步为 **23** 行，详见 `skills\README.md`「对账记录（2026-10-17）」
+- **2026-11-28 CodeBuddy 纳入 + 回灌**：`.codebuddy` 按四点式建链（`skills`/`agents` Junction、`AGENTS.md`/`AI_READ_FIRST.md`/`mcp.json` HardLink）。原 `.codebuddy\skills`（28 项 / 53M）归档至 `.ai-shared\.trash\codebuddy-skills-20261128-225145\`，从中回灌 5 个源侧缺失技能：`exam-goal`、`exam-parallel`、`exam-sop`、`git-branch-diff-merge`、`mechanism-explainer`。顶层目录 **21 → 26**；`SKILL.md` 总数 **50 → 55**（顶层 25 + 嵌套 30）。花名册已同步为 **26** 行，`README.md`、`verify-junctions.ps1`、`collect-tool-skills.ps1`、`sync-mcp-config.py` 同批更新
 - 无待恢复项（`model-architecture-diagram` 已确认磁盘上不存在，2026-09-23 从花名册移除）
 - 复核命令：
   ```bash
@@ -191,6 +198,7 @@ skill 花名册的**唯一维护源为 `skills\README.md`**（含名称、说明
 | 2026-10-12 | archify 本地扩展：一次到位契约 | 针对首次出图只产出浅层总览、需三轮追加对话才达预期深度的问题，在 skill 包内新增 `references/one-pass-completeness.md`（范围触发、默认视图集、8 项覆盖清单、实测容量上限、引用先核验、环境与证据卫生），并给 `SKILL.md`（第 1/3 步 + 新小节 + Setup 预检）、`references/authoring-defaults.md`（overview = 完整运行时表面且交付视图集；禁止把真实组件降级塞进卡片）、`references/repository-authoring.md`（系统级请求的范围含后台/存储/横切；写入前核验引用）打上 `[local extension 2026-10-12]` 补丁。全部改动与重新套用方式记录在 `skills\archify\LOCAL_CHANGES.md`。该包无独立 `.git`（已展平、主仓库跟踪），故不与 `git pull` 冲突；但上游刷新会覆盖，需按 LOCAL_CHANGES 重新套用 |
 | 2026-10-12 | 提交 skills 重组并清理过期报告 | 上述改动（新增 `archify` 与 `grilling`、删除 17 个用户手动移除的 skill 及被替换的 `project-chain-atlas`、`skills\README.md` 花名册对账至 28 行、本文件计数与时间线同步）一次提交入库。同批清理 `.agent_docs\` 两个过期报告（`audits\2026-09-24-skills-audit.md`、`impl\2026-10-11-agent-rules-simplification.md`）：按第 4 节流程先从 `HEAD` 归档至 `.trash\agent_docs-20261012\`，再随本次提交删除 |
 | 2026-10-17 | 新增 `anatomy` | 按用户要求从 GitHub 克隆 `wheresryan22/anatomy`（Agent Skill：把技术概念画成可交互等距机械装置图；MIT，约 13.7k★），置于 `skills\anatomy\`，保留独立 `.git` 并在 `.gitignore` 加排除项；花名册 22 → 23、独立克隆 4 → 5。经 Junction 对全部 7 个工具目录立即可见，无需分发动作；`agents\*.md` 路由表无绘图类引用，无需同步 |
+| 2026-11-28 | 纳入 `.codebuddy` 并回灌 5 个自建 skill | `C:\Users\20448\.codebuddy` 建四点式链接：`skills`/`agents` 为 Junction → `.ai-shared\`，`AGENTS.md`/`AI_READ_FIRST.md`/`mcp.json` 为 HardLink。原 `skills\`（28 项 / 53M）整体归档到 `.ai-shared\.trash\codebuddy-skills-20261128-225145\`，回灌 `exam-goal`、`exam-parallel`、`exam-sop`、`git-branch-diff-merge`、`mechanism-explainer`（均在 CodeBuddy 侧存在而共享源缺失）。同时把 CodeBuddy 的 `mcp.json`（Context7 disabled / GitHub / drawio）合并进唯一维护源，GitHub PAT 从 `env` 剥离改由用户环境变量提供，派生端经 `sync-mcp-config.py` 同步到 `~/.claude.json` 与 `~/.codex/config.toml`（后者先补 `[mcp_servers]` 父表头）。修掉 `.codebuddy\skills\ppt-master` 悬空符号链接（改用 `skills/academic-writing/ppt-master` 容器版）。验证：`verify-junctions.ps1` 8 个工具写入穿透全部 OK、`sync-mcp-config.py --check` 返回 OK |
 
 ---
 
@@ -250,6 +258,7 @@ dir /al C:\Users\20448\.qoder
 dir /al C:\Users\20448\.workbuddy
 dir /al C:\Users\20448\.workbuddy-ai
 dir /al C:\Users\20448\.agents
+dir /al C:\Users\20448\.codebuddy
 ```
 
 > 注：部分受限环境（沙箱 / 无 cmd 权限）下 `cmd.exe` 不可用，可用原生 PowerShell 等价替代：

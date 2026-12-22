@@ -1,3 +1,7 @@
 {
-  "servers": []
+  "servers": [
+    "Context7",
+    "GitHub",
+    "drawio"
+  ]
 }

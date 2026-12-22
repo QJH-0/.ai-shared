@@ -2,7 +2,7 @@
 """把 .ai-shared/mcp.json 同步到格式不兼容、无法硬链接的两个客户端。
 
 背景：mcp.json 用 command/args 的 stdio 写法，能被 .cursor / .qoder / .workbuddy /
-.workbuddy-ai / .agents 直接硬链接共用；但 Codex 用 TOML、Claude 把用户级
+.workbuddy-ai / .agents / .codebuddy 直接硬链接共用（工具目录不存在的自动跳过）；但 Codex 用 TOML、Claude 把用户级
 MCP 放在 ~/.claude.json 顶层，格式不同建不了链接，只能从唯一维护源派生。
 
 同步是**双向**的：源里新增或修改的 server 写入派生端，源里**消失**的 server 也从派生端删除。
@@ -31,6 +31,7 @@ HARDLINK_TARGETS = [
     HOME / '.workbuddy' / 'mcp.json',
     HOME / '.workbuddy-ai' / 'mcp.json',
     HOME / '.agents' / 'mcp.json',
+    HOME / '.codebuddy' / 'mcp.json',
 ]
 
 # npx 首次拉包可能超过 Codex 默认的 30s，给足窗口
@@ -156,15 +157,21 @@ def sync_claude(text, servers, stale):
     return json.dumps(data, ensure_ascii=False, indent=2).replace('\n', nl) + nl
 
 
+def active_targets():
+    """只保留工具目录真实存在的目标：未安装的工具不参与硬链接，也不算漂移。"""
+    return [t for t in HARDLINK_TARGETS if t.parent.is_dir()]
+
+
 def check_hardlinks():
     problems = []
     source_bytes = SOURCE.read_bytes()
-    for target in HARDLINK_TARGETS:
+    targets = active_targets()
+    for target in targets:
         if not target.exists():
             problems.append('%s：不存在' % target)
         elif target.read_bytes() != source_bytes:
             problems.append('%s：内容与源不一致（链接已脱钩）' % target)
-    expected = 1 + len(HARDLINK_TARGETS)
+    expected = 1 + len(targets)
     actual = SOURCE.stat().st_nlink
     if actual != expected:
         problems.append('%s：硬链接数 %d，应为 %d' % (SOURCE, actual, expected))
@@ -210,7 +217,7 @@ def main():
     if STATE in drift:
         save_state(servers)
         print('WROTE %s' % STATE)
-    print('hardlinks OK (%d)' % len(HARDLINK_TARGETS))
+    print('hardlinks OK (%d)' % len(active_targets()))
     return 0
 
 

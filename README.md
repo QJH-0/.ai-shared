@@ -1,6 +1,6 @@
 # .ai-shared
 
-全部 AI 工具共享配置的唯一维护源，通过硬链接与目录联接透明分发到 8 个工具目录（清单见 `HARDLINK_INVENTORY.md` 第一节）。
+全部 AI 工具共享配置的唯一维护源，通过硬链接与目录联接透明分发到 8 个工具配置目录：`.claude`、`.codex`、`.cursor`、`.qoder`、`.workbuddy`、`.workbuddy-ai`、`.agents`、`.codebuddy`（其中 `.cursor` 当前未安装；含 `.ai-shared` 自身的完整清单见 `HARDLINK_INVENTORY.md` 第一节）。
 
 ## 文件说明
 

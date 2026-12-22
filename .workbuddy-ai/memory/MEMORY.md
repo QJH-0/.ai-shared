@@ -86,3 +86,16 @@
   同一文件或共享状态的写入仍必须串行（与「验证铁律」禁止同文件并行编辑一致）。
 - 改角色文件后照旧跑 `sync-agent-toml.py`（md 改完 toml 必须同步），改 `AGENTS.md` 后
   复核 `stat -c %h AGENTS.md` 仍为 8（`.catpawai` 已删除，恢复后为 9）。
+
+## 论文写作/审查 skill 安装位置（2026-11-18）
+
+- `~/.workbuddy-ai/skills` 是**目录联接**，实体是 `C:\Users\20448\.ai-shared\skills`
+  （`os.path.realpath` 实测）。往这里装技能 = 直接改共享源，`git status` 会多出未跟踪目录，
+  **提交需用户授权**（默认 git 只读）。
+- 已装 4 个（均为整目录复制，未改第三方内容）：`paper-skill`(cLin-c) /
+  `academic-writing-assistant`(LvvUP) / `academic-paper-writing-skill`(xcl2005) /
+  `thesis-review`(gxgeek-n/wenqu-mem，只取审稿这一个，其格式规则绑浙大 MEM，工科不适用)。
+- 依赖：`academic-paper-writing-skill/scripts/*` 需 PyYAML；默认源报
+  `from versions: none`，**必须用阿里云镜像** `-i https://mirrors.aliyun.com/pypi/simple/` 才装得上。
+- 下载 GitHub zip 走 `codeload.github.com`，本机约 50–94 KB/s 且**不支持 Range 续传**
+  （`-r 0-99` 返回 200 全量），必须一次 `--max-time 500` 拉完，别用 `-C -`。

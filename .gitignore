@@ -8,6 +8,9 @@ skills/repo-wiki/
 skills/superpowers/
 skills/web-access/
 
+# academic-writing 汇总 skill 目录：整体不入库
+skills/academic-writing/
+
 # 兜底：任何嵌套 .git 目录内容都不入库
 **/.git/
 
